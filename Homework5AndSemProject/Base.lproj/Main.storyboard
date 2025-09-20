@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="11201" systemVersion="15G1004" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="qbc-Ph-ePY">
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="11161"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="Constraints with non-1.0 multipliers" minToolsVersion="5.1"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="DemoFlow" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="y3c-jy-aDJ"/>
+                        <viewControllerLayoutGuide type="bottom" id="wfy-db-euE"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUBMIT_GET">
+                                <color key="backgroundColor" name="AccentColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="hLk-h0-4b3"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="38"/>
+                                <state key="normal" title="Send GET!">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="startGetRequest:" destination="BYZ-38-t0r" eventType="touchUpInside" id="yzE-j1-pdp"/>
+                                </connections>
+                            </button>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="RESPONSE_AREA">
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="400" id="hLk-h0-4b3"/>
+                                </constraints>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SWITCH_POST">
+                                <color key="backgroundColor" red="0.0" green="0.5" blue="0.25" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="27"/>
+                                <state key="normal" title="Go to POST">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="showNextPage:" destination="BYZ-38-t0r" eventType="touchUpInside" id="SGC-bp-zCt"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="VIEW_SAFE_AREA"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="RESPONSE_AREA" firstAttribute="top" secondItem="SEND_GET" secondAttribute="bottom" constant="25" id="dL5-kJ-Mp2"/>
+                            <constraint firstItem="SEND_GET" firstAttribute="centerX" secondItem="VIEW_SAFE_AREA" secondAttribute="centerX" id="HSj-Dm-Fc2"/>
+                            <constraint firstItem="RESPONSE_DATA" firstAttribute="centerX" secondItem="VIEW_SAFE_AREA" secondAttribute="centerX" id="w7E-Ba-un2"/>
+                            <constraint firstItem="SEND_GET" firstAttribute="top" secondItem="VIEW_SAFE_AREA" secondAttribute="top" constant="100" id="tNm-xm-Cr2"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="bottom" secondItem="SWITCH_POST" secondAttribute="bottom" constant="25" id="WFZ-Bf-0v2"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="SWITCH_POST" secondAttribute="trailing" constant="25" id="v2a-3I-bt2"/>
+                            <constraint firstItem="SUBMIT_DATA" firstAttribute="leading" secondItem="VIEW_SAFE_AREA" secondAttribute="leading" constant="50" id="pkX-ld-K2g"/>
+                            <constraint firstItem="VIEW_SAFE_AREA" firstAttribute="trailing" secondItem="SUBMIT_DATA" secondAttribute="trailing" constant="50" id="vza-2I-bFf"/>
+                            <constraint firstItem="DATA_AREA" firstAttribute="leading" secondItem="VIEW_SAFE_AREA" secondAttribute="leading" constant="20" id="ckX-ld-Kpc"/>
+                            <constraint firstItem="VIEW_SAFE_AREA" firstAttribute="trailing" secondItem="DATA_AREA" secondAttribute="trailing" constant="20" id="voi-2I-x54"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="D0F-jS-wXZ"/>
+                    <connections>
+                        <outlet property="textView" destination="RESPONSE_DATA" id="82n-aW-J2Z"/>
+                        <segue destination="gpS-bq-fU6" kind="show" identifier="post_page" id="MIq-M9-fMK"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="972" y="38.23088455772114"/>
+        </scene>
+        <!--Form Controller-->
+        <scene sceneID="PB5-Tb-LW0">
+            <objects>
+                <viewController id="gpS-bq-fU6" customClass="FormController" customModule="DemoFlow" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="TEXT_FIELD_1">
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="nm2-Jj-FXi"/>
+                                </constraints>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                            </textField>
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="BOf-Wy-WS5">
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="HeV-x4-5EW"/>
+                                </constraints>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUBMIT_DATA">
+                                <color key="backgroundColor" name="AccentColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="hLk-h0-4b3"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="38"/>
+                                <state key="normal" title="Send POST!">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="startPostRequest:" destination="gpS-bq-fU6" eventType="touchUpInside" id="yzE-j4-pnp"/>
+                                </connections>
+                            </button>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="DATA_AREA">
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="400" id="hLk-h0-4b3"/>
+                                </constraints>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SWITCH_BUTTON">
+                                <color key="backgroundColor" red="0.0" green="0.5" blue="0.25" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="150" id="hLk-h0-4b3"/>
+                                    <constraint firstAttribute="height" constant="30" id="hLk-h0-4b3"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                <state key="normal" title="Go To GET">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="showNextPage:" destination="gpS-bq-fU6" eventType="touchUpInside" id="mLw-8C-S6a"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="SAFE_AREA"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TEXT_FIELD_2" firstAttribute="top" secondItem="TEXT_FIELD_1" secondAttribute="bottom" constant="25" id="dL5-kJ-Mpq"/>
+                            <constraint firstItem="SUBMIT_DATA" firstAttribute="top" secondItem="TEXT_FIELD_2" secondAttribute="bottom" constant="25" id="Jew-bo-YVp"/>
+                            <constraint firstItem="DATA_AREA" firstAttribute="top" secondItem="SUBMIT_DATA" secondAttribute="bottom" constant="25" id="J2w-bo-Y2p"/>
+                            <constraint firstItem="TEXT_FIELD_1" firstAttribute="centerX" secondItem="SAFE_AREA" secondAttribute="centerX" id="HSj-Dm-FcD"/>
+                            <constraint firstItem="TEXT_FIELD_2" firstAttribute="centerX" secondItem="SAFE_AREA" secondAttribute="centerX" id="w7E-Ba-unx"/>
+                            <constraint firstItem="SUBMIT_DATA" firstAttribute="centerX" secondItem="SAFE_AREA" secondAttribute="centerX" id="M0y-HX-BJL"/>
+                            <constraint firstItem="DATA_AREA" firstAttribute="centerX" secondItem="SAFE_AREA" secondAttribute="centerX" id="M2y-HX-B2L"/>
+                            <constraint firstItem="TEXT_FIELD_1" firstAttribute="top" secondItem="SAFE_AREA" secondAttribute="top" constant="50" id="tNm-xm-CrR"/>
+                            <constraint firstItem="SUBMIT_DATA" firstAttribute="leading" secondItem="SAFE_AREA" secondAttribute="leading" constant="50" id="pkX-ld-K2w"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="SUBMIT_DATA" secondAttribute="trailing" constant="50" id="vza-2I-bMr"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="bottom" secondItem="SWITCH_BUTTON" secondAttribute="bottom" constant="25" id="WFZ-Bf-0vq"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="SWITCH_BUTTON" secondAttribute="trailing" constant="25" id="v2a-3I-btr"/>
+                            <constraint firstItem="TEXT_FIELD_1" firstAttribute="leading" secondItem="SAFE_AREA" secondAttribute="leading" constant="20" id="pbX-ld-Kow"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="TEXT_FIELD_1" secondAttribute="trailing" constant="20" id="voa-2I-bKr"/>
+                            <constraint firstItem="TEXT_FIELD_2" firstAttribute="leading" secondItem="SAFE_AREA" secondAttribute="leading" constant="20" id="pzX-ld-Kfw"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="TEXT_FIELD_2" secondAttribute="trailing" constant="20" id="v4a-aI-bnr"/>
+                            <constraint firstItem="DATA_AREA" firstAttribute="leading" secondItem="SAFE_AREA" secondAttribute="leading" constant="20" id="ckX-ld-Kop"/>
+                            <constraint firstItem="SAFE_AREA" firstAttribute="trailing" secondItem="DATA_AREA" secondAttribute="trailing" constant="20" id="voi-2I-bQx"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="field1" destination="TEXT_FIELD_1" id="UIQ-ze-Spq"/>
+                        <outlet property="field2" destination="TEXT_FIELD_2" id="Ku9-gw-ppN"/>
+                        <outlet property="resultView" destination="DATA_AREA" id="81n-aW-JHZ"/>
+                        <segue destination="BYZ-38-t0r" kind="show" identifier="get_page" id="M2q-M9-fdK"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qD6-eH-QeQ" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1848.8" y="37.331334332833585"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="ghU-vR-VU8">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="qbc-Ph-ePY" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bLN-DO-aZV">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <toolbar key="toolbar" opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="z16-03-N7g">
+                        <rect key="frame" x="0.0" y="623" width="375" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </toolbar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="V02-nn-XZF"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mbF-hq-6cQ" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="154" y="38"/>
+        </scene>
+    </scenes>
+    <resources>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.45" blue="0.9" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+    <inferredMetricsTieBreakers>
+        <segue reference="Ksm-bc-14z"/>
+    </inferredMetricsTieBreakers>
+    
+</document>
